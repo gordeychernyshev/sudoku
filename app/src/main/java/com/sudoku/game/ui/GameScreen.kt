@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -389,20 +390,28 @@ private fun CellView(
                     else -> palette.userText
                 },
             )
-            cell.notes.isNotEmpty() -> Column(Modifier.fillMaxSize().padding(2.dp)) {
-                for (r in 0 until 3) {
-                    Row(Modifier.weight(1f)) {
-                        for (c in 0 until 3) {
-                            val d = r * 3 + c + 1
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier.weight(1f).fillMaxHeight(),
-                            ) {
-                                Text(
-                                    text = if (d in cell.notes) d.toString() else "",
-                                    fontSize = (11 * digitScale).sp,
-                                    color = palette.noteText,
-                                )
+            cell.notes.isNotEmpty() -> BoxWithConstraints(
+                Modifier.fillMaxSize().padding(2.dp),
+            ) {
+                val noteSize = with(androidx.compose.ui.platform.LocalDensity.current) {
+                    (maxWidth / 3 * 0.62f).toSp()
+                }
+                Column(Modifier.fillMaxSize()) {
+                    for (r in 0 until 3) {
+                        Row(Modifier.weight(1f)) {
+                            for (c in 0 until 3) {
+                                val d = r * 3 + c + 1
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                                ) {
+                                    Text(
+                                        text = if (d in cell.notes) d.toString() else "",
+                                        fontSize = noteSize,
+                                        lineHeight = noteSize,
+                                        color = palette.noteText,
+                                    )
+                                }
                             }
                         }
                     }
