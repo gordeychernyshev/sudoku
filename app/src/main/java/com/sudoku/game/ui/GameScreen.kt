@@ -390,6 +390,11 @@ private fun CellView(
                     else -> palette.userText
                 },
             )
+            cell.notes.isNotEmpty() && cell.notes.size == 1 -> Text(
+                text = cell.notes.first().toString(),
+                fontSize = (16 * digitScale).sp,
+                color = palette.noteText,
+            )
             cell.notes.isNotEmpty() -> BoxWithConstraints(
                 Modifier.fillMaxSize().padding(2.dp),
             ) {
